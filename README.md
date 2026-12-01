@@ -1,2 +1,2 @@
 # crm_erp
-67
+Repositório destinado ao setor CRM do trabalho do SENAI Pindamonhangaba, focado na criação de um ERP fictício
