@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Painel administrativo | Nexo CRM</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="index.html" aria-label="Nexo CRM, página inicial">
+                <span class="brand-mark">n</span><span>Nexo<span class="brand-light">CRM</span></span>
+            </a>
+            <div class="workspace-label">ESPAÇO DE TRABALHO</div>
+            <nav class="side-nav" aria-label="Navegação administrativa">
+                <a class="nav-link active" href="index.html"><span class="nav-icon">⌂</span>Visão geral</a>
+                <a class="nav-link" href="atendentes.html"><span class="nav-icon">◉</span>Atendimentos<span class="nav-count">8</span></a>
+                <a class="nav-link" href="suporte.html" target="_blank" rel="noopener"><span class="nav-icon">♡</span>Portal do cliente</a>
+                <a class="nav-link" href="#clientes"><span class="nav-icon">♙</span>Clientes</a>
+                <a class="nav-link" href="#relatorios"><span class="nav-icon">▥</span>Relatórios</a>
+                <a class="nav-link" href="#equipe"><span class="nav-icon">♧</span>Equipe</a>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="help-card">
+                    <span class="help-icon">✦</span>
+                    <strong>Suporte ao cliente</strong>
+                    <p>Veja a central de ajuda que seus clientes acessam.</p>
+                    <a href="suporte.html" target="_blank" rel="noopener">Visualizar portal <span aria-hidden="true">→</span></a>
+                </div>
+                <a class="profile-mini" href="#perfil">
+                    <span class="avatar avatar-purple">MC</span>
+                    <span class="profile-copy"><strong>Marina Costa</strong><small>Administradora</small></span>
+                    <span class="profile-dots">···</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <button class="mobile-menu" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+                <div class="breadcrumb">Workspace <span>/</span> <strong>Visão geral</strong></div>
+                <div class="topbar-actions">
+                    <label class="search-box" for="admin-search"><span aria-hidden="true">⌕</span><input id="admin-search" type="search" placeholder="Buscar..." aria-label="Buscar"></label>
+                    <button class="icon-button notification-button" type="button" aria-label="Notificações">♧<i></i></button>
+                    <span class="avatar avatar-purple top-avatar">MC</span>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <section class="page-heading">
+                    <div>
+                        <p class="eyebrow">TERÇA-FEIRA, 18 DE JUNHO DE 2024</p>
+                        <h1>Bom dia, Marina <span aria-hidden="true">✦</span></h1>
+                        <p class="heading-subtitle">Aqui está o resumo da sua operação hoje.</p>
+                    </div>
+                    <a class="button button-primary" href="atendentes.html"><span aria-hidden="true">＋</span> Novo atendimento</a>
+                </section>
+
+                <section class="stats-grid" aria-label="Indicadores">
+                    <article class="stat-card">
+                        <div class="stat-top"><span>Atendimentos abertos</span><span class="stat-icon icon-lilac">◉</span></div>
+                        <div class="stat-number">128</div>
+                        <div class="stat-foot"><span class="trend-up">↑ 12,8%</span><span> vs. mês passado</span></div>
+                        <div class="sparkline spark-purple" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top"><span>Tempo médio de resposta</span><span class="stat-icon icon-mint">◷</span></div>
+                        <div class="stat-number">4<span class="stat-unit">min</span> 32<span class="stat-unit">s</span></div>
+                        <div class="stat-foot"><span class="trend-up">↓ 8,2%</span><span> vs. mês passado</span></div>
+                        <div class="sparkline spark-green" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top"><span>Satisfação dos clientes</span><span class="stat-icon icon-peach">♡</span></div>
+                        <div class="stat-number">96,8<span class="stat-unit">%</span></div>
+                        <div class="stat-foot"><span class="trend-up">↑ 2,4%</span><span> vs. mês passado</span></div>
+                        <div class="sparkline spark-orange" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top"><span>Atendimentos resolvidos</span><span class="stat-icon icon-blue">✓</span></div>
+                        <div class="stat-number">1.284</div>
+                        <div class="stat-foot"><span class="trend-up">↑ 18,1%</span><span> vs. mês passado</span></div>
+                        <div class="sparkline spark-blue" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    </article>
+                </section>
+
+                <section class="dashboard-grid">
+                    <article class="panel chart-panel" id="relatorios">
+                        <div class="panel-heading">
+                            <div><h2>Volume de atendimentos</h2><p>Acompanhe o movimento da sua equipe</p></div>
+                            <select class="select-control" aria-label="Período do gráfico"><option>Últimos 7 dias</option><option>Últimos 30 dias</option></select>
+                        </div>
+                        <div class="chart-legend"><span><i class="legend-dot dot-purple"></i>Recebidos</span><span><i class="legend-dot dot-mint"></i>Resolvidos</span></div>
+                        <div class="chart-area" role="img" aria-label="Gráfico de atendimentos recebidos e resolvidos durante a semana">
+                            <div class="chart-y-labels"><span>200</span><span>150</span><span>100</span><span>50</span><span>0</span></div>
+                            <div class="chart-plot">
+                                <div class="chart-grid-lines"><i></i><i></i><i></i><i></i><i></i></div>
+                                <div class="chart-bars">
+                                    <div class="bar-group"><i class="bar bar-purple" style="--h:48%"></i><i class="bar bar-mint" style="--h:35%"></i><span>Seg</span></div>
+                                    <div class="bar-group"><i class="bar bar-purple" style="--h:66%"></i><i class="bar bar-mint" style="--h:47%"></i><span>Ter</span></div>
+                                    <div class="bar-group"><i class="bar bar-purple" style="--h:56%"></i><i class="bar bar-mint" style="--h:43%"></i><span>Qua</span></div>
+                                    <div class="bar-group"><i class="bar bar-purple" style="--h:80%"></i><i class="bar bar-mint" style="--h:60%"></i><span>Qui</span></div>
+                                    <div class="bar-group"><i class="bar bar-purple" style="--h:69%"></i><i class="bar bar-mint" style="--h:52%"></i><span>Sex</span></div>
+                                    <div class="bar-group"><i class="bar bar-purple" style="--h:93%"></i><i class="bar bar-mint" style="--h:74%"></i><span>Sáb</span></div>
+                                    <div class="bar-group"><i class="bar bar-purple" style="--h:60%"></i><i class="bar bar-mint" style="--h:48%"></i><span>Dom</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="panel channel-panel">
+                        <div class="panel-heading"><div><h2>Atendimentos por canal</h2><p>Distribuição neste mês</p></div><button class="more-button" aria-label="Mais opções">···</button></div>
+                        <div class="donut-wrap"><div class="donut-chart"><div class="donut-center"><strong>2.846</strong><span>Total</span></div></div></div>
+                        <div class="channel-legend">
+                            <div><span><i class="legend-dot dot-purple"></i>WhatsApp</span><strong>58%</strong></div>
+                            <div><span><i class="legend-dot dot-mint"></i>Chat do site</span><strong>26%</strong></div>
+                            <div><span><i class="legend-dot dot-orange"></i>E-mail</span><strong>16%</strong></div>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="panel table-panel" id="clientes">
+                    <div class="panel-heading table-heading">
+                        <div><h2>Atendimentos recentes</h2><p>Veja o que está acontecendo com seus clientes</p></div>
+                        <a class="text-link" href="atendentes.html">Ver todos <span aria-hidden="true">→</span></a>
+                    </div>
+                    <div class="table-scroll">
+                        <table>
+                            <thead><tr><th>CLIENTE</th><th>ASSUNTO</th><th>ATENDENTE</th><th>PRIORIDADE</th><th>STATUS</th><th></th></tr></thead>
+                            <tbody>
+                                <tr><td><div class="customer-cell"><span class="avatar avatar-peach">AF</span><span><strong>Ana Ferreira</strong><small>ana.ferreira@email.com</small></span></div></td><td>Problema com pagamento</td><td><div class="agent-cell"><span class="avatar avatar-blue">RL</span>Rafael Lima</div></td><td><span class="priority priority-high"><i></i>Alta</span></td><td><span class="status status-open">Em atendimento</span></td><td><a class="row-arrow" href="atendentes.html" aria-label="Abrir atendimento">↗</a></td></tr>
+                                <tr><td><div class="customer-cell"><span class="avatar avatar-mint">CM</span><span><strong>Caio Martins</strong><small>caio.martins@email.com</small></span></div></td><td>Dúvida sobre assinatura</td><td><div class="agent-cell"><span class="avatar avatar-pink">JS</span>Julia Santos</div></td><td><span class="priority priority-medium"><i></i>Média</span></td><td><span class="status status-waiting">Aguardando</span></td><td><a class="row-arrow" href="atendentes.html" aria-label="Abrir atendimento">↗</a></td></tr>
+                                <tr><td><div class="customer-cell"><span class="avatar avatar-yellow">BP</span><span><strong>Beatriz Prado</strong><small>bia.prado@email.com</small></span></div></td><td>Atualização de cadastro</td><td><div class="agent-cell"><span class="avatar avatar-green">MC</span>Marcos Costa</div></td><td><span class="priority priority-low"><i></i>Baixa</span></td><td><span class="status status-resolved">Resolvido</span></td><td><a class="row-arrow" href="atendentes.html" aria-label="Abrir atendimento">↗</a></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="panel team-panel" id="equipe">
+                    <div class="panel-heading"><div><h2>Equipe hoje</h2><p>Disponibilidade dos atendentes</p></div><a class="text-link" href="#equipe">Ver equipe <span aria-hidden="true">→</span></a></div>
+                    <div class="team-members">
+                        <div class="team-member"><span class="avatar avatar-blue">RL<i class="presence online"></i></span><span><strong>Rafael Lima</strong><small>Atendendo · 4 conversas</small></span></div>
+                        <div class="team-member"><span class="avatar avatar-pink">JS<i class="presence online"></i></span><span><strong>Julia Santos</strong><small>Disponível</small></span></div>
+                        <div class="team-member"><span class="avatar avatar-green">MC<i class="presence away"></i></span><span><strong>Marcos Costa</strong><small>Ausente</small></span></div>
+                        <div class="team-member"><span class="avatar avatar-violet">LP<i class="presence online"></i></span><span><strong>Luiza Pereira</strong><small>Atendendo · 2 conversas</small></span></div>
+                    </div>
+                </section>
+                <footer class="page-footer">© 2024 Nexo CRM <span>Feito para cuidar melhor dos seus clientes.</span></footer>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
