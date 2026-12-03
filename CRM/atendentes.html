@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F7FBFD">
+    <title>Central de atendimento | Nexo CRM</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="agent-page">
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="index.html" aria-label="Nexo CRM, página inicial">
+                <span class="brand-mark">n</span><span>Nexo<span class="brand-light">CRM</span></span>
+            </a>
+            <div class="workspace-label">CENTRAL DE ATENDIMENTO</div>
+            <nav class="side-nav" aria-label="Navegação de atendimento">
+                <a class="nav-link" href="index.html"><span class="nav-icon">⌂</span>Painel administrativo</a>
+                <a class="nav-link active" href="atendentes.html"><span class="nav-icon">◉</span>Minha caixa<span class="nav-count">8</span></a>
+                <a class="nav-link" href="#fila"><span class="nav-icon">◷</span>Não atribuídos<span class="nav-count muted-count">3</span></a>
+                <a class="nav-link" href="#conversa"><span class="nav-icon">☆</span>Favoritos</a>
+            </nav>
+            <div class="queue-label">CAIXAS DE ENTRADA <button type="button" aria-label="Adicionar caixa">＋</button></div>
+            <nav class="side-nav inbox-nav" aria-label="Caixas de entrada">
+                <a class="nav-link" href="#fila"><span class="channel-icon whatsapp">◔</span>WhatsApp<span class="inbox-unread"></span></a>
+                <a class="nav-link" href="#fila"><span class="channel-icon webchat">▤</span>Chat do site</a>
+                <a class="nav-link" href="#fila"><span class="channel-icon email">✉</span>E-mail</a>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="agent-status-card"><span class="presence online"></span><span><strong>Você está disponível</strong><small>Recebendo novas conversas</small></span><button type="button" class="status-toggle" aria-label="Alternar disponibilidade">⌄</button></div>
+                <a class="profile-mini" href="#perfil">
+                    <span class="avatar avatar-purple">JS</span>
+                    <span class="profile-copy"><strong>Julia Santos</strong><small>Atendente</small></span>
+                    <span class="profile-dots">···</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <button class="mobile-menu" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+                <div class="breadcrumb">Atendimentos <span>/</span> <strong>Minha caixa</strong></div>
+                <div class="topbar-actions">
+                    <span class="inbox-greeting">Olá, Julia 👋</span>
+                    <button class="icon-button notification-button" type="button" aria-label="Notificações">♧<i></i></button>
+                    <span class="avatar avatar-purple top-avatar">JS</span>
+                </div>
+            </header>
+
+            <div class="agent-layout">
+                <section class="conversation-list" id="fila">
+                    <div class="inbox-heading">
+                        <div><h1>Minha caixa</h1><p>Suas conversas em andamento</p></div>
+                        <button class="icon-button inbox-filter-button" type="button" aria-label="Filtrar atendimentos">☷</button>
+                    </div>
+                    <label class="search-box inbox-search" for="ticket-search"><span aria-hidden="true">⌕</span><input id="ticket-search" type="search" placeholder="Buscar conversas..." aria-label="Buscar conversas"></label>
+                    <div class="filter-tabs" role="group" aria-label="Filtrar conversas">
+                        <button class="filter-tab active" type="button" data-filter="all">Todas <span>8</span></button>
+                        <button class="filter-tab" type="button" data-filter="unread">Não lidas <span>3</span></button>
+                        <button class="filter-tab" type="button" data-filter="mine">Atribuídas a mim</button>
+                    </div>
+                    <div class="ticket-list">
+                        <button class="ticket-item selected" type="button" data-name="ana ferreira" data-filter-state="unread mine">
+                            <span class="avatar avatar-peach">AF</span><span class="ticket-main"><span class="ticket-line"><strong>Ana Ferreira</strong><time>10:42</time></span><span class="ticket-preview">Oi! Não estou conseguindo finalizar...</span><span class="ticket-tags"><span class="ticket-channel whatsapp">◔ WhatsApp</span><span class="ticket-topic">Pagamento</span></span></span><i class="unread-dot"></i>
+                        </button>
+                        <button class="ticket-item" type="button" data-name="caio martins" data-filter-state="mine">
+                            <span class="avatar avatar-mint">CM</span><span class="ticket-main"><span class="ticket-line"><strong>Caio Martins</strong><time>10:28</time></span><span class="ticket-preview">Obrigado pela ajuda, vou verificar!</span><span class="ticket-tags"><span class="ticket-channel webchat">▤ Chat do site</span><span class="ticket-topic">Assinatura</span></span></span>
+                        </button>
+                        <button class="ticket-item" type="button" data-name="beatriz prado" data-filter-state="unread">
+                            <span class="avatar avatar-yellow">BP</span><span class="ticket-main"><span class="ticket-line"><strong>Beatriz Prado</strong><time>10:16</time></span><span class="ticket-preview">Minha senha não está funcionando.</span><span class="ticket-tags"><span class="ticket-channel email">✉ E-mail</span><span class="ticket-topic">Acesso</span></span></span><i class="unread-dot"></i>
+                        </button>
+                        <button class="ticket-item" type="button" data-name="pedro almeida" data-filter-state="mine">
+                            <span class="avatar avatar-blue">PA</span><span class="ticket-main"><span class="ticket-line"><strong>Pedro Almeida</strong><time>09:54</time></span><span class="ticket-preview">Perfeito, era isso mesmo. Valeu!</span><span class="ticket-tags"><span class="ticket-channel whatsapp">◔ WhatsApp</span><span class="ticket-topic">Dúvida</span></span></span>
+                        </button>
+                        <button class="ticket-item" type="button" data-name="mariana oliveira" data-filter-state="unread mine">
+                            <span class="avatar avatar-pink">MO</span><span class="ticket-main"><span class="ticket-line"><strong>Mariana Oliveira</strong><time>09:32</time></span><span class="ticket-preview">Vocês entregam para minha região?</span><span class="ticket-tags"><span class="ticket-channel webchat">▤ Chat do site</span><span class="ticket-topic">Entrega</span></span></span><i class="unread-dot"></i>
+                        </button>
+                        <button class="ticket-item" type="button" data-name="lucas rocha" data-filter-state="mine">
+                            <span class="avatar avatar-violet">LR</span><span class="ticket-main"><span class="ticket-line"><strong>Lucas Rocha</strong><time>Ontem</time></span><span class="ticket-preview">Conversa encerrada</span><span class="ticket-tags"><span class="ticket-channel email">✉ E-mail</span><span class="ticket-topic">Cadastro</span></span></span>
+                        </button>
+                    </div>
+                    <button class="load-more" type="button">Carregar mais conversas</button>
+                </section>
+
+                <section class="conversation" id="conversa" aria-label="Conversa com Ana Ferreira">
+                    <header class="conversation-header">
+                        <div class="conversation-customer"><span class="avatar avatar-peach">AF</span><span><strong>Ana Ferreira <span class="verified">✓</span></strong><small>Cliente desde março de 2023 · <span class="customer-online">online agora</span></small></span></div>
+                        <div class="conversation-actions">
+                            <button class="outline-button" type="button" id="resolve-ticket"><span aria-hidden="true">✓</span> Resolver</button>
+                            <button class="icon-button" type="button" aria-label="Mais opções">···</button>
+                        </div>
+                    </header>
+                    <div class="conversation-meta"><span class="ticket-channel whatsapp">◔ WhatsApp</span><span class="meta-divider"></span><span>Atendimento <strong>#NEX-2841</strong></span><span class="meta-divider"></span><span>Prioridade <strong class="priority-text">Alta</strong></span><button class="meta-edit" type="button" aria-label="Editar prioridade">⌄</button></div>
+                    <div class="message-area" id="message-area">
+                        <div class="date-divider"><span>Hoje, 18 de junho</span></div>
+                        <div class="message-row customer-message"><span class="avatar avatar-peach message-avatar">AF</span><div><span class="message-author">Ana Ferreira <time>10:38</time></span><div class="message-bubble">Olá! Estou tentando finalizar minha compra, mas o pagamento não está passando. Podem me ajudar?</div></div></div>
+                        <div class="message-row agent-message"><div><span class="message-author">Você <time>10:40</time></span><div class="message-bubble">Oi, Ana! Claro, vou ajudar você com isso. Qual método de pagamento está tentando usar?</div></div><span class="avatar avatar-purple message-avatar">JS</span></div>
+                        <div class="message-row customer-message"><span class="avatar avatar-peach message-avatar">AF</span><div><span class="message-author">Ana Ferreira <time>10:42</time></span><div class="message-bubble">Estou usando meu cartão de crédito. Aparece uma mensagem de erro no final.</div></div></div>
+                        <div class="typing-indicator"><span class="avatar avatar-peach message-avatar">AF</span><span><i></i><i></i><i></i> Ana está digitando</span></div>
+                    </div>
+                    <div class="reply-composer">
+                        <div class="composer-toolbar"><span>Respondendo como <strong>Julia Santos</strong></span><button type="button" class="composer-more" aria-label="Opções de resposta">···</button></div>
+                        <label class="sr-only" for="reply-message">Escreva sua resposta</label>
+                        <textarea id="reply-message" rows="2" placeholder="Escreva sua resposta..."></textarea>
+                        <div class="composer-footer"><div class="composer-tools"><button type="button" aria-label="Anexar arquivo">＋</button><button type="button" aria-label="Emoji">☺</button><button type="button" aria-label="Resposta rápida">ϟ</button></div><button class="button button-primary send-button" type="button">Enviar <span aria-hidden="true">↑</span></button></div>
+                    </div>
+                </section>
+
+                <aside class="customer-details">
+                    <div class="details-heading"><h2>Detalhes do cliente</h2><button class="more-button" type="button" aria-label="Mais opções">···</button></div>
+                    <div class="customer-profile"><span class="avatar avatar-peach profile-avatar">AF</span><h3>Ana Ferreira</h3><span class="customer-badge">Cliente frequente</span><a href="mailto:ana.ferreira@email.com">ana.ferreira@email.com</a><a href="tel:+5511998765432">+55 11 99876-5432</a><button type="button" class="view-profile">Ver perfil completo <span>↗</span></button></div>
+                    <div class="detail-section"><div class="detail-title">INFORMAÇÕES <button type="button" aria-label="Editar informações">✎</button></div><div class="detail-row"><span>Cliente desde</span><strong>Março de 2023</strong></div><div class="detail-row"><span>Último pedido</span><strong>#PED-8291</strong></div><div class="detail-row"><span>Total de pedidos</span><strong>12 pedidos</strong></div><div class="detail-row"><span>Valor total</span><strong>R$ 2.480,00</strong></div></div>
+                    <div class="detail-section"><div class="detail-title">ETIQUETAS <button type="button" aria-label="Adicionar etiqueta">＋</button></div><div class="customer-tags"><span class="customer-tag tag-vip">VIP</span><span class="customer-tag tag-recurrent">Recorrente</span></div></div>
+                    <div class="detail-section"><div class="detail-title">NOTAS INTERNAS <button type="button" aria-label="Adicionar nota">＋</button></div><p class="internal-note">Prefere contato pelo WhatsApp. Sempre muito gentil!<small>Adicionada por Rafael · 12 jun</small></p></div>
+                </aside>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
