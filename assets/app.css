@@ -54,6 +54,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .button-primary:hover { background: var(--green-dark); }
 .button-secondary { border-color: #dce5df; background: #fff; color: #394940; }
 .button-secondary:hover { border-color: #a9cdbd; background: #f7fbf8; }
+.auth-switch { margin-top: 13px; }
 .button-approve { background: #e8f4ef; border-color: #d1e9de; color: #17694f; }
 .button-approve:hover { background: #d8eee4; }
 .button-wide { width: 100%; }

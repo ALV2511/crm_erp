@@ -57,6 +57,37 @@ function db(): PDO
     return $pdo;
 }
 
+function rh_funcionarios_table(): string
+{
+    $tabela = env('RH_FUNCIONARIOS_TABLE', 'funcionarios');
+    if (!preg_match('/\A[A-Za-z_][A-Za-z0-9_]*\z/', $tabela)) {
+        throw new RuntimeException('RH_FUNCIONARIOS_TABLE deve conter apenas um nome de tabela válido.');
+    }
+    return $tabela;
+}
+
+function rh_db(): PDO
+{
+    static $pdo = null;
+    if ($pdo === null) {
+        rh_funcionarios_table();
+        $dsn = sprintf(
+            'mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4',
+            env('RH_DB_HOST') ?: env('DB_HOST', '127.0.0.1'),
+            env('RH_DB_PORT') ?: env('DB_PORT', '3306'),
+            env('RH_DB_NAME') ?: env('DB_NAME', 'senai_erp')
+        );
+        $usuario = env('RH_DB_USER') ?: env('DB_USER', 'root');
+        $senha = env('RH_DB_PASS') ?: env('DB_PASS');
+        $pdo = new PDO($dsn, $usuario, $senha, [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false,
+        ]);
+    }
+    return $pdo;
+}
+
 function texto_valido(string $v, int $min, int $max): bool
 {
     return mb_check_encoding($v, 'UTF-8')
