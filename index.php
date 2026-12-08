@@ -17,6 +17,24 @@ header("Content-Security-Policy: default-src 'self'; script-src 'none'; object-s
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: same-origin');
 
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && ($_GET['acao'] ?? '') === 'login_funcionario') {
+    $urlRh = trim(env('RH_LOGIN_URL'));
+    $partesUrlRh = $urlRh !== '' ? parse_url($urlRh) : false;
+    if (
+        !filter_var($urlRh, FILTER_VALIDATE_URL)
+        || !is_array($partesUrlRh)
+        || !in_array(strtolower($partesUrlRh['scheme'] ?? ''), ['http', 'https'], true)
+        || empty($partesUrlRh['host'])
+        || isset($partesUrlRh['user'])
+        || isset($partesUrlRh['pass'])
+    ) {
+        web_flash('O endereço de login do RH ainda não está configurado.', 'error');
+        web_redirect('login');
+    }
+    header('Location: ' . $urlRh, true, 302);
+    exit;
+}
+
 $paginas = ['dashboard', 'tickets', 'ticket', 'clientes', 'integracoes', 'login'];
 $pagina = (string) ($_GET['pagina'] ?? (web_user() ? 'dashboard' : 'login'));
 if (!in_array($pagina, $paginas, true)) {
@@ -32,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $ticketRetorno = filter_var($_POST['ticket_id'] ?? null, FILTER_VALIDATE_INT);
     $parametrosRetorno = match ($retorno) {
         'ticket' => $ticketRetorno ? ['id' => $ticketRetorno] : [],
-        'login' => ['acesso' => ($_POST['tipo'] ?? '') === 'equipe' ? 'equipe' : 'cliente'],
+        'login' => [],
         default => [],
     };
 
@@ -47,17 +65,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $senha === '') {
                 throw new DomainException('Informe um e-mail e uma senha válidos.');
             }
-
-            if ($tipo === 'equipe') {
-                $pdo = rh_db();
-                $tabelaFuncionarios = rh_funcionarios_table();
-                $stmt = $pdo->prepare("SELECT id, nome, email, senha, perfil FROM {$tabelaFuncionarios} WHERE email = :e AND ativo = 1");
-            } elseif ($tipo === 'cliente') {
-                $pdo = db();
-                $stmt = $pdo->prepare('SELECT id, nome, email, senha FROM clientes WHERE email = :e');
-            } else {
-                throw new DomainException('Selecione o tipo de acesso.');
+            if ($tipo !== 'cliente') {
+                throw new DomainException('O acesso de funcionário é feito pelo portal do RH.');
             }
+            $pdo = db();
+            $stmt = $pdo->prepare('SELECT id, nome, email, senha FROM clientes WHERE email = :e');
             $stmt->execute([':e' => $email]);
             $conta = $stmt->fetch();
             if (!$conta || !password_verify($senha, $conta['senha'])) {
@@ -205,10 +217,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $usuario = web_user();
-$acessoLogin = (string) ($_GET['acesso'] ?? 'cliente');
-if (!in_array($acessoLogin, ['cliente', 'equipe'], true)) {
-    $acessoLogin = 'cliente';
-}
 if ($pagina === 'login' && $usuario) {
     web_redirect();
 }
@@ -357,13 +365,13 @@ function web_tipo_label(string $tipo): string
             <div class="auth-card">
                 <a class="brand brand-mobile" href="index.php"><span class="brand-mark">v</span><span>vértice<small>relacionamento inteligente</small></span></a>
                 <?php if ($flash): ?><div class="alert alert-<?= web_escape($flash['type']) ?>" role="status"><?= web_escape($flash['message']) ?></div><?php endif; ?>
-                <span class="eyebrow"><?= $acessoLogin === 'equipe' ? 'ACESSO DA EQUIPE' : 'BEM-VINDO(A)' ?></span>
-                <h2><?= $acessoLogin === 'equipe' ? 'Acesso de funcionário' : 'Acesse sua conta' ?></h2>
-                <p class="muted"><?= $acessoLogin === 'equipe' ? 'Use o e-mail e a senha fornecidos pelo RH.' : 'Entre na central como cliente ou funcionário.' ?></p>
+                <span class="eyebrow">BEM-VINDO(A)</span>
+                <h2>Acesse sua conta</h2>
+                <p class="muted">Entre na central como cliente ou funcionário.</p>
                 <form method="post" class="form-stack">
                     <input type="hidden" name="csrf_token" value="<?= web_escape($csrf) ?>">
                     <input type="hidden" name="acao" value="login">
-                    <input type="hidden" name="tipo" value="<?= $acessoLogin === 'equipe' ? 'equipe' : 'cliente' ?>">
+                    <input type="hidden" name="tipo" value="cliente">
                     <input type="hidden" name="retorno" value="login">
                     <label>E-mail
                         <input type="email" name="email" autocomplete="username" required>
@@ -371,27 +379,23 @@ function web_tipo_label(string $tipo): string
                     <label>Senha
                         <input type="password" name="senha" autocomplete="current-password" required>
                     </label>
-                    <button class="button button-primary button-wide" type="submit"><?= $acessoLogin === 'equipe' ? 'Entrar como funcionário' : 'Entrar na central' ?> <span aria-hidden="true">→</span></button>
+                    <button class="button button-primary button-wide" type="submit">Entrar na central <span aria-hidden="true">→</span></button>
                 </form>
-                <?php if ($acessoLogin === 'equipe'): ?>
-                    <a class="button button-secondary button-wide auth-switch" href="<?= web_escape(web_url('login')) ?>">Acessar como cliente</a>
-                <?php else: ?>
-                    <a class="button button-secondary button-wide auth-switch" href="<?= web_escape(web_url('login', ['acesso' => 'equipe'])) ?>">Acesso de funcionário <span aria-hidden="true">→</span></a>
-                    <div class="auth-divider"><span>AINDA NÃO TEM CONTA?</span></div>
-                    <h3>Crie seu acesso de cliente</h3>
-                    <form method="post" class="form-stack compact">
-                        <input type="hidden" name="csrf_token" value="<?= web_escape($csrf) ?>">
-                        <input type="hidden" name="acao" value="cadastro_cliente">
-                        <label>Nome completo<input name="nome" minlength="3" maxlength="100" autocomplete="name" required></label>
-                        <div class="form-row">
-                            <label>CPF<input name="cpf" inputmode="numeric" autocomplete="off" required></label>
-                            <label>Telefone<input name="telefone" type="tel" autocomplete="tel" required></label>
-                        </div>
-                        <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
-                        <label>Senha <span class="label-hint">mínimo 8 caracteres</span><input type="password" name="senha" minlength="8" autocomplete="new-password" required></label>
-                        <button class="button button-secondary button-wide" type="submit">Criar conta</button>
-                    </form>
-                <?php endif; ?>
+                <a class="button button-secondary button-wide auth-switch" href="<?= web_escape(web_url('login', ['acao' => 'login_funcionario'])) ?>">Acesso de funcionário <span aria-hidden="true">→</span></a>
+                <div class="auth-divider"><span>AINDA NÃO TEM CONTA?</span></div>
+                <h3>Crie seu acesso de cliente</h3>
+                <form method="post" class="form-stack compact">
+                    <input type="hidden" name="csrf_token" value="<?= web_escape($csrf) ?>">
+                    <input type="hidden" name="acao" value="cadastro_cliente">
+                    <label>Nome completo<input name="nome" minlength="3" maxlength="100" autocomplete="name" required></label>
+                    <div class="form-row">
+                        <label>CPF<input name="cpf" inputmode="numeric" autocomplete="off" required></label>
+                        <label>Telefone<input name="telefone" type="tel" autocomplete="tel" required></label>
+                    </div>
+                    <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+                    <label>Senha <span class="label-hint">mínimo 8 caracteres</span><input type="password" name="senha" minlength="8" autocomplete="new-password" required></label>
+                    <button class="button button-secondary button-wide" type="submit">Criar conta</button>
+                </form>
             </div>
         </section>
     </main>

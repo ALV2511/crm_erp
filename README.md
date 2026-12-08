@@ -15,7 +15,7 @@ Aplicação PHP para atendimento ao cliente, com uma interface renderizada no se
 ## Interface web
 
 - **Clientes:** cadastro e login, consulta das próprias compras, abertura de um ticket por compra, acompanhamento do status e conversa com a equipe.
-- **Equipe:** login de funcionário ativo, consultando a tabela mantida pelo RH, painel de métricas, lista e filtros de tickets, conversa, transições de status, aprovação de trocas e reembolsos, consulta de clientes por CPF/ID e visualização de eventos de integração.
+- **Equipe:** o botão de acesso encaminha para a página de login do RH; após a integração de autenticação, a equipe pode usar o painel de métricas, tickets, consulta de clientes e eventos de integração.
 - Formulários usam requisições HTTP tradicionais e proteção CSRF; a interface não carrega nem executa JavaScript.
 - O navegador não recebe a chave de integração. As rotas JSON permanecem destinadas aos sistemas integrados e continuam protegidas por `X-API-Key`.
 
@@ -30,7 +30,7 @@ As rotas da API exigem a chave configurada em `API_KEY_INTEGRACAO`, enviada no c
 | `GET` | `/api/eventos.php?squad=...&apos=ID` | Lista eventos novos para `estoque`, `financeiro`, `pdv` ou `logistica` |
 | `GET` | `/api/metricas.php` | Retorna indicadores de tickets e vendas |
 
-As respostas são JSON. A conta de demonstração de cliente está no `database/schema.sql`; a senha é `senai123`. O acesso de funcionário verifica o hash de senha com `password_verify`; a tabela deve conter `id`, `nome`, `email`, `senha`, `perfil` e `ativo`, com `ativo = 1` para contas habilitadas. Configure `RH_DB_HOST`, `RH_DB_PORT`, `RH_DB_NAME`, `RH_DB_USER` e `RH_DB_PASS` para apontar a uma base separada; por padrão, a conexão principal é reutilizada. `RH_FUNCIONARIOS_TABLE` escolhe a tabela (somente nome simples, sem schema). Recomenda-se credencial do banco com permissão apenas de leitura para essa tabela. Nenhuma senha ou cadastro de funcionário é criado ou alterado pelo CRM.
+As respostas são JSON. A conta de demonstração de cliente está no `database/schema.sql`; a senha é `senai123`. Configure `RH_LOGIN_URL` com a URL absoluta (`https://...`) fornecida pelo RH. O botão de funcionário chama o endpoint interno e o PHP responde com `Location` para esse endereço; o CRM não coleta nem valida as credenciais dos funcionários. Sem uma URL válida configurada, o usuário permanece na tela de login e recebe um aviso.
 
 ## Serviços e processamento agendado
 
@@ -46,4 +46,4 @@ php cron/finalizar_inativos.php 24
 
 Esse comando deve ser executado pelo Agendador de Tarefas do Windows ou pelo cron.
 
-As tabelas `funcionarios`, `vendas` e `pedidos_pdv` permitem executar o backend isoladamente. Na autenticação, o CRM apenas consulta a tabela do RH; as operações de tickets usam o identificador do funcionário como referência na base do CRM, então mantenha os IDs compatíveis. O arquivo `database/schema.sql` é para instalação/demonstração, pois recria tabelas e inclui dados de exemplo; não o execute sobre uma base de produção do RH.
+As tabelas `funcionarios`, `vendas` e `pedidos_pdv` permitem executar o backend isoladamente. O arquivo `database/schema.sql` recria tabelas e inclui dados de exemplo; use-o apenas em ambientes de instalação/demonstração, não em bases de produção.
